@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>에이스침대 가격 인상 추적</title>
+<meta name="description" content="에이스침대몰 매트리스 전 상품의 판매가·할인가를 날마다 기록해 인상 전 기준일과 비교합니다.">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--mute:light-dark(#5b6170,#9aa1b0);--line:light-dark(#dfe2e8,#2a2f3a);--bar:light-dark(#0b4f8a,#7fb6ea);--up:light-dark(#c1121f,#ff7b84);--panel:light-dark(#f6f7f9,#161a22)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px)}
+h1{font:600 clamp(28px,4.4vw,44px)/1.1 Literata,"Noto Sans KR",serif;margin:0 0 12px}
+h2{font:600 21px/1.2 Literata,"Noto Sans KR",serif;margin:36px 0 12px}
+.lede{font-size:17px;max-width:72ch;margin:0 0 6px}.note{color:var(--mute);font-size:13px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:24px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi .k{font-size:13px;color:var(--mute)}.kpi .v{font:600 30px/1.2 Literata,serif;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px}
+.track{position:relative;height:16px;border-radius:3px;background:var(--line)}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--bar)}
+.sale{position:absolute;left:0;top:4px;bottom:4px;background:var(--bg);opacity:.55;border-radius:2px}
+.base{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.val{font-variant-numeric:tabular-nums;white-space:nowrap}.up{color:var(--up)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+select{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--mute);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+a{color:inherit}
+ul.news{list-style:none;padding:0;margin:0;display:grid;gap:12px}ul.news li span{display:block;color:var(--mute);font-size:13px}
+</style></head><body><div class="wrap">
+<h1>에이스침대 가격 인상 추적</h1>
+<p class="lede" id="lede">불러오는 중…</p>
+<p class="note">에이스침대는 2027년 1월 매트리스 가격을 평균 10% 올린다고 보도됐어요(시대신문 2026.12.21, 업계 전언). 에이스침대몰 매트리스 전 상품의 판매가·할인가를 날마다 기록하고 첫 조사일(인상 전 기준)과 비교합니다.</p>
+<div class="kpis"><div class="kpi"><div class="k">추적 중인 매트리스 상품</div><div class="v" id="k1">—</div></div><div class="kpi"><div class="k">판매가가 오른 상품</div><div class="v" id="k2">—</div></div><div class="kpi"><div class="k">평균 판매가 변동</div><div class="v" id="k3">—</div></div><div class="kpi"><div class="k">기록한 조사일</div><div class="v" id="k4">—</div></div></div>
+<h2>퀸 원매트리스 모델별 판매가</h2>
+<p class="note" style="margin-bottom:10px">막대 = 최신 판매가, 안쪽 밝은 막대 = 할인가, 검은 세로선 = 기준일 판매가. 오르면 막대가 선을 넘어 빨갛게 바뀌어요.</p>
+<div class="bars" id="bars"></div>
+<h2>전 상품 가격 비교</h2>
+<div class="filters"><select id="size" aria-label="사이즈"></select><select id="build" aria-label="구성"><option value="">원·투 전체</option><option>원매트리스</option><option>투매트리스</option></select></div>
+<div class="scroll"><table><thead><tr><th>모델</th><th>사이즈</th><th>구성</th><th class="n">기준 판매가</th><th class="n">최신 판매가</th><th class="n">변동</th><th class="n">기준 할인가</th><th class="n">최신 할인가</th><th>상품</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>관련 보도</h2><ul class="news" id="news"></ul>
+<p class="note" style="margin-top:28px" id="foot">데이터: 에이스침대몰 공개 상품 페이지.</p>
+</div>
+<script>
+{
+const won=v=>v==null?'—':Number(v).toLocaleString('ko-KR')+'원';
+const pct=v=>v==null?'—':(v>0?'+':'')+(v*100).toFixed(1)+'%';
+const md=s=>s?String(s).slice(5).replace('-','/'):'—';
+const ORDER=['슈퍼싱글','디럭스','더블','퀸','킹','라지킹',''];
+const el=id=>document.getElementById(id);
+let cmp=[];
+function compare(rows){
+  const dates=[...new Set(rows.map(r=>r['조사일']))].sort(),latest=dates.at(-1),by=new Map();
+  rows.forEach(r=>{(by.get(r['상품번호'])||by.set(r['상품번호'],[]).get(r['상품번호'])).push(r)});
+  const out=[...by].map(([k,rs])=>{rs.sort((a,b)=>a['조사일'].localeCompare(b['조사일']));const b=rs[0],c=rs.find(r=>r['조사일']===latest);
+    return {k,m:b['모델'],s:b['사이즈']||'',g:b['구성']||'',bp:b['판매가'],cp:c?c['판매가']:null,bs:b['할인가'],cs:c?c['할인가']:null,ch:c?c['판매가']/b['판매가']-1:null,u:b['링크']}});
+  out.sort((a,b)=>a.m.localeCompare(b.m)||ORDER.indexOf(a.s)-ORDER.indexOf(b.s)||a.g.localeCompare(b.g));
+  return {out,dates};
+}
+function table(){
+  const s=el('size').value,g=el('build').value,tb=el('rows');tb.replaceChildren();
+  cmp.filter(r=>(!s||r.s===s)&&(!g||r.g===g)).forEach(r=>{const tr=tb.insertRow();
+    [r.m,r.s||'-',r.g||'-'].forEach(t=>tr.insertCell().textContent=t);
+    [[won(r.bp)],[r.cp==null?'없음':won(r.cp)],[pct(r.ch),r.ch>0.0005?'up':''],[won(r.bs)],[r.cs==null?'없음':won(r.cs)]].forEach(([t,c])=>{const td=tr.insertCell();td.className='n '+(c||'');td.textContent=t});
+    const td=tr.insertCell();if(/^https:\/\//.test(r.u)){const a=document.createElement('a');a.href=r.u;a.target='_blank';a.rel='noopener';a.textContent='보기';td.append(a)}});
+}
+Promise.all([fetch('prices.json').then(r=>r.json()),fetch('news.json').then(r=>r.json())]).then(([p,n])=>{
+  const {out,dates}=compare(p.rows);cmp=out;
+  const live=out.filter(r=>r.cp!=null),up=live.filter(r=>r.ch>0.0005).length,avg=live.reduce((a,r)=>a+r.ch,0)/(live.length||1);
+  el('lede').textContent=`기준일 ${md(dates[0])} 대비 최신 조사일 ${md(dates.at(-1))}까지, 판매가가 오른 매트리스는 ${up}개 / 전체 ${out.length}개입니다.`;
+  el('k1').textContent=out.length;el('k2').textContent=up;el('k3').textContent=pct(avg);el('k4').textContent=dates.length+'일';
+  const q=out.filter(r=>r.s==='퀸'&&r.g==='원매트리스'&&r.cp!=null).sort((a,b)=>b.cp-a.cp),max=Math.max(...q.map(r=>Math.max(r.cp,r.bp)))*1.02;
+  el('bars').innerHTML='';q.forEach(r=>{const d=document.createElement('div');d.className='bar';
+    const nm=document.createElement('span');nm.textContent=r.m;const t=document.createElement('span');t.className='track';
+    t.innerHTML=`<i class="fill" style="width:${r.cp/max*100}%;${r.ch>0.0005?'background:var(--up)':''}"></i><i class="sale" style="width:${r.cs/max*100}%"></i><i class="base" style="left:${r.bp/max*100}%"></i>`;
+    const v=document.createElement('span');v.className='val';v.textContent=won(r.cp)+(Math.abs(r.ch)>0.0005?' '+pct(r.ch):'');if(r.ch>0.0005)v.classList.add('up');
+    d.append(nm,t,v);el('bars').append(d)});
+  const sz=el('size');sz.replaceChildren(new Option('전체 사이즈',''),...ORDER.filter(s=>s&&out.some(r=>r.s===s)).map(s=>new Option(s)));sz.value='퀸';
+  sz.onchange=el('build').onchange=table;table();
+  const ul=el('news');n.rows.sort((a,b)=>b['날짜'].localeCompare(a['날짜'])).forEach(r=>{const li=document.createElement('li');const a=document.createElement(/^https:\/\//.test(r['링크'])?'a':'b');if(a.tagName==='A'){a.href=r['링크'];a.target='_blank';a.rel='noopener'}a.textContent=`[${r['구분']}] ${r['제목']}`;const s=document.createElement('span');s.textContent=`${r['날짜']} · ${r['매체']} · ${r['요지']}`;li.append(a,s);ul.append(li)});
+  const last=(p.meta||[]).find(m=>m.label==='마지막 수집');if(last)el('foot').textContent='데이터: 에이스침대몰 공개 상품 페이지 · 마지막 수집 '+last.value;
+}).catch(()=>{el('lede').textContent='가격 기록을 불러오지 못했어요.'});
+}
+</script></body></html>
